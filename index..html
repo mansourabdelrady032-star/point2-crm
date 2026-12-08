@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>POINT 2 | نظام إدارة عملاء المبيعات - بنية للتطوير العقاري</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #091c18;
+      --bg-card: #102b25;
+      --bg-soft: #163830;
+      --gold: #d8b47c;
+      --gold-light: #efe0c2;
+      --cream: #f7f3eb;
+      --text-muted: #a6bdb6;
+      --border: rgba(216, 180, 124, 0.24);
+      --danger: #d64545;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
+
+    body {
+      background: radial-gradient(circle at top right, #133830, var(--bg-dark) 65%);
+      color: var(--cream);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    .container { max-width: 1240px; margin: 0 auto; padding: 20px; }
+
+    header {
+      background: rgba(16, 43, 37, 0.94);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+    }
+
+    .brand-group { display: flex; align-items: center; gap: 18px; }
+
+    .brand-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #08241e;
+      border: 1px solid var(--border);
+      padding: 10px 16px;
+      border-radius: 14px;
+      min-width: 124px;
+    }
+
+    .brand-stack img {
+      height: 46px;
+      width: auto;
+      border-radius: 6px;
+      object-fit: contain;
+    }
+
+    .bonya-fallback {
+      color: var(--cream);
+      font-weight: 900;
+      font-size: 1.2rem;
+      line-height: 1.1;
+    }
+
+    .point2-text {
+      margin-top: 5px;
+      font-size: 0.95rem;
+      font-weight: 900;
+      letter-spacing: 3px;
+      color: var(--gold);
+      text-transform: uppercase;
+      border-top: 1px solid rgba(216, 180, 124, 0.28);
+      padding-top: 3px;
+      width: 100%;
+      text-align: center;
+      direction: ltr;
+    }
+
+    .brand-title h1 { font-size: 1.25rem; color: var(--gold-light); font-weight: 800; }
+    .brand-title p { font-size: 0.85rem; color: var(--text-muted); }
+
+    .header-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+    .badge-role {
+      background: rgba(216, 180, 124, 0.16);
+      color: var(--gold);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 18px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      transition: 0.2s ease;
+    }
+
+    button:hover { transform: translateY(-1px); opacity: 0.95; }
+
+    .btn-gold { background: linear-gradient(135deg, var(--gold), #b98f52); color: #081814; }
+    .btn-outline { background: transparent; color: var(--gold-light); border: 1px solid var(--border); }
+    .btn-soft { background: var(--bg-soft); color: var(--cream); border: 1px solid var(--border); }
+    .btn-danger { background: rgba(214, 69, 69, 0.18); color: #ff8b8b; border: 1px solid rgba(214, 69, 69, 0.4); }
+
+    input, select, textarea {
+      width: 100%;
+      background: var(--bg-dark);
+      border: 1px solid var(--border);
+      color: var(--cream);
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus { border-color: var(--gold); }
+
+    label { display: block; margin-bottom: 6px; font-size: 0.9rem; color: var(--gold-light); font-weight: 600; }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      margin-bottom: 22px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    .card-title {
+      font-size: 1.15rem;
+      color: var(--gold);
+      font-weight: 800;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; }
+
+    .field { margin-bottom: 14px; }
+
+    .stat-card {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .stat-label { font-size: 0.85rem; color: var(--text-muted); }
+    .stat-value { font-size: 1.7rem; font-weight: 800; color: var(--gold-light); margin-top: 4px; }
+
+    .login-wrapper { max-width: 440px; margin: 45px auto; }
+
+    .login-logo {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .login-logo img {
+      height: 56px;
+      width: auto;
+      border-radius: 8px;
+      object-fit: contain;
+    }
+    .login-logo .point2-text {
+      width: auto;
+      border-top: none;
+      padding-top: 2px;
+      font-size: 1.05rem;
+    }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 820px; }
+    th, td { padding: 12px 10px; text-align: right; border-bottom: 1px solid rgba(255,255,255,0.07); font-size: 0.9rem; }
+    th { background: var(--bg-soft); color: var(--gold); font-weight: 700; }
+
+    .status-pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .st-visit { background: rgba(59, 130, 246, 0.18); color: #93c5fd; }
+    .st-interested { background: rgba(217, 155, 38, 0.2); color: #fcd34d; }
+    .st-booked { background: rgba(34, 160, 107, 0.22); color: #6ee7b7; }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      background: var(--gold);
+      color: #081814;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-weight: 800;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+      display: none;
+      z-index: 999;
+    }
+
+    .hidden { display: none !important; }
+
+    @media print {
+      body { background: #fff !important; color: #000 !important; }
+      header button, .no-print, .toast { display: none !important; }
+      .card, .stat-card, header, .brand-stack {
+        background: #fff !important;
+        color: #000 !important;
+        border: 1px solid #ccc !important;
+        box-shadow: none !important;
+      }
+      th { background: #f2f2f2 !important; color: #000 !important; }
+      td, th, p, h1, h2, h3, label, span, div { color: #000 !important; }
+      table { min-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand-group">
+        <div class="brand-stack">
+          <img
+            src="bonya-logo.jpg"
+            alt="بنية للتطوير العقاري"
+            onload="document.getElementById('bonyaHeaderFallback').style.display='none'"
+            onerror="this.style.display='none'; document.getElementById('bonyaHeaderFallback').style.display='block'"
+          />
+          <span id="bonyaHeaderFallback" class="bonya-fallback">بنية</span>
+          <span class="point2-text">POINT 2</span>
+        </div>
+        <div class="brand-title">
+          <h1>نظام إدارة المبيعات والعملاء — POINT 2</h1>
+          <p>بنية للتطوير العقاري | متابعة الزيارات والتقارير</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span id="roleBadge" class="badge-role hidden"></span>
+        <button id="refreshBtn" class="btn-soft hidden" onclick="loadData()">تحديث البيانات</button>
+        <button id="logoutBtn" class="btn-danger hidden" onclick="logout()">تسجيل خروج</button>
+      </div>
+    </header>
+
+    <div id="loginSection" class="card login-wrapper">
+      <div class="login-logo">
+        <img
+          src="bonya-logo.jpg"
+          alt="بنية للتطوير العقاري"
+          onload="document.getElementById('bonyaLoginFallback').style.display='none'"
+          onerror="this.style.display='none'; document.getElementById('bonyaLoginFallback').style.display='block'"
+        />
+        <span id="bonyaLoginFallback" class="bonya-fallback" style="font-size:1.35rem;">بنية</span>
+        <span class="point2-text">POINT 2</span>
+      </div>
+      <div class="card-title">دخول النظام</div>
+      <p style="color:var(--text-muted); font-size:0.88rem; margin-bottom:14px;">
+        أدخل كلمة المرور الخاصة بحسابك وسيتم توجيهك تلقائياً إلى صلاحياتك.
+      </p>
+      <div class="field">
+        <label>كلمة المرور</label>
+        <input
+          type="password"
+          id="loginPassword"
+          placeholder="أدخل كلمة المرور"
+          onkeydown="if(event.key === 'Enter') login()"
+        />
+      </div>
+      <button id="loginBtn" class="btn-gold" style="width:100%" onclick="login()">دخول</button>
+    </div>
+
+    <div id="secretarySection" class="hidden">
+      <div class="card">
+        <div class="card-title">تسجيل عميل جديد في مكتب المبيعات</div>
+        <form id="clientForm" onsubmit="submitClient(event)">
+          <div class="grid-3">
+            <div class="field">
+              <label>اسم العميل *</label>
+              <input type="text" id="cName" required placeholder="الاسم الثلاثي" />
+            </div>
+            <div class="field">
+              <label>رقم الهاتف *</label>
+              <input type="tel" id="cPhone" required placeholder="01xxxxxxxxx" />
+            </div>
+            <div class="field">
+              <label>نوع الوحدة المهتم بها *</label>
+              <select id="cUnitType" required>
+                <option value="تجاري">تجاري</option>
+                <option value="إداري">إداري</option>
+                <option value="طبي">طبي</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label>العميل جاي عن طريق إيه؟ *</label>
+              <select id="cSource" required onchange="toggleSourceDetails()">
+                <option value="مباشر">مباشر (زيارة من الشارع)</option>
+                <option value="شركة بروكر">غير مباشر — شركة بروكر</option>
+                <option value="مندوب مبيعات">غير مباشر — شخص مبيعات</option>
+                <option value="دعاية وإعلان خارجي">دعاية وإعلان في الشوارع</option>
+                <option value="سوشيال ميديا">سوشيال ميديا / إعلانات رقمية</option>
+                <option value="عملاء مجلس الإدارة">عملاء مجلس الإدارة</option>
+              </select>
+            </div>
+            <div class="field">
+              <label id="sourceDetailsLabel">تفاصيل المصدر (اسم البروكر / المندوب / الحملة)</label>
+              <input type="text" id="cSourceDetails" placeholder="مثال: شركة كذا أو إعلان محور كذا" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label>ملاحظات الاستقبال</label>
+            <textarea id="cNotes" rows="2" placeholder="أي تفاصيل إضافية عن اهتمام العميل..."></textarea>
+          </div>
+
+          <button type="submit" class="btn-gold">حفظ بيانات العميل</button>
+        </form>
+      </div>
+    </div>
+
+    <div id="managementSection" class="hidden">
+      <div class="grid-4" style="margin-bottom: 20px;">
+        <div class="stat-card">
+          <div class="stat-label">إجمالي العملاء المعروضين</div>
+          <div id="statTotal" class="stat-value">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">زيارة فقط</div>
+          <div id="statVisit" class="stat-value">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">مهتم</div>
+          <div id="statInterested" class="stat-value">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">تم الحجز</div>
+          <div id="statBooked" class="stat-value">0</div>
+        </div>
+      </div>
+
+      <div class="card no-print">
+        <div class="card-title">
+          <span>فلترة العملاء وتجهيز كشف مجلس الإدارة</span>
+          <button class="btn-gold" onclick="window.print()">طباعة الكشف</button>
+        </div>
+        <div class="grid-4">
+          <div class="field">
+            <label>من تاريخ</label>
+            <input type="date" id="filterFrom" onchange="renderClientsTable()" />
+          </div>
+          <div class="field">
+            <label>إلى تاريخ</label>
+            <input type="date" id="filterTo" onchange="renderClientsTable()" />
+          </div>
+          <div class="field">
+            <label>نوع الوحدة</label>
+            <select id="filterUnit" onchange="renderClientsTable()">
+              <option value="ALL">الكل</option>
+              <option value="تجاري">تجاري</option>
+              <option value="إداري">إداري</option>
+              <option value="طبي">طبي</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>الحالة</label>
+            <select id="filterStatus" onchange="renderClientsTable()">
+              <option value="ALL">الكل</option>
+              <option value="زيارة فقط">زيارة فقط</option>
+              <option value="مهتم">مهتم</option>
+              <option value="تم الحجز">تم الحجز</option>
+            </select>
+          </div>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn-soft" onclick="setLast7Days()">آخر ٧ أيام (تقرير أسبوعي)</button>
+          <button class="btn-outline" onclick="resetFilters()">إظهار كل الفترات</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>سجل زيارات ومتابعة العملاء — POINT 2</span>
+          <span id="printDateRange" style="font-size:0.85rem; color:var(--text-muted);"></span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>التاريخ</th>
+                <th>الاسم</th>
+                <th>الهاتف</th>
+                <th>نوع الوحدة</th>
+                <th>المصدر</th>
+                <th>الحالة</th>
+                <th>ملاحظات المتابعة</th>
+                <th class="no-print">حفظ التعديل</th>
+              </tr>
+            </thead>
+            <tbody id="clientsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="boardAdminSection" class="card hidden no-print">
+        <div class="card-title">إدارة صلاحيات وكلمات المرور (خاص بمجلس الإدارة)</div>
+        <p style="color:var(--text-muted); margin-bottom:14px; font-size:0.9rem;">
+          يمكنك تغيير كلمة مرور المدير أو السكرتارية فوراً في أي وقت لتأمين البيانات عند تغيّر الموظفين.
+        </p>
+        <div class="grid-3">
+          <div class="field">
+            <label>الحساب المراد تعديله</label>
+            <select id="targetRole">
+              <option value="manager">المدير</option>
+              <option value="secretary">السكرتارية</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>كلمة المرور الجديدة</label>
+            <input type="text" id="newPasswordInput" placeholder="اكتب كلمة المرور الجديدة" />
+          </div>
+          <div class="field" style="display:flex; align-items:flex-end;">
+            <button class="btn-gold" style="width:100%" onclick="changePassword()">تحديث كلمة المرور</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const API_URL = "https://script.google.com/macros/s/AKfycby66pqC8NJ9YGzg5zy5a6cCCE5XiVez0cFmZBRqonWN7lF5M0IK8zc8DipZyO1GgfiMEA/exec";
+
+    let currentRole = null;
+    let clientsData = [];
+    let usersPasswords = { secretary: "1111", manager: "2222", board: "9999" };
+
+    const roleLabels = {
+      secretary: "السكرتارية",
+      manager: "المدير",
+      board: "مجلس الإدارة"
+    };
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.style.display = "block";
+      setTimeout(() => { t.style.display = "none"; }, 3000);
+    }
+
+    function toggleSourceDetails() {
+      const src = document.getElementById("cSource").value;
+      const lbl = document.getElementById("sourceDetailsLabel");
+      if (src === "شركة بروكر") lbl.textContent = "اسم شركة البروكر";
+      else if (src === "مندوب مبيعات") lbl.textContent = "اسم شخص المبيعات";
+      else if (src === "دعاية وإعلان خارجي") lbl.textContent = "مكان / تفاصيل إعلان الشارع";
+      else if (src === "سوشيال ميديا") lbl.textContent = "المنصة أو الحملة الإعلانية";
+      else lbl.textContent = "تفاصيل إضافية (اختياري)";
+    }
+
+    async function fetchUsersFromSheet() {
+      try {
+        const res = await fetch(API_URL);
+        const data = await res.json();
+        if (data.status === "success" && data.users) {
+          usersPasswords = { ...usersPasswords, ...data.users };
+        }
+      } catch (e) {}
+    }
+
+    function detectRoleByPassword(pass) {
+      if (pass === String(usersPasswords.board)) return "board";
+      if (pass === String(usersPasswords.manager)) return "manager";
+      if (pass === String(usersPasswords.secretary)) return "secretary";
+      return null;
+    }
+
+    async function loadData() {
+      try {
+        const res = await fetch(API_URL);
+        const data = await res.json();
+        if (data.status === "success") {
+          clientsData = (data.clients || []).reverse();
+          if (data.users) usersPasswords = { ...usersPasswords, ...data.users };
+          renderClientsTable();
+          showToast("تم تحديث البيانات");
+        }
+      } catch (err) {
+        showToast("تعذر الاتصال بقاعدة البيانات");
+      }
+    }
+
+    async function login() {
+      const pass = document.getElementById("loginPassword").value.trim();
+      const btn = document.getElementById("loginBtn");
+      if (!pass) {
+        showToast("أدخل كلمة المرور أولاً");
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "جاري التحقق...";
+      await fetchUsersFromSheet();
+      const role = detectRoleByPassword(pass);
+      btn.disabled = false;
+      btn.textContent = "دخول";
+
+      if (!role) {
+        showToast("كلمة المرور غير صحيحة");
+        return;
+      }
+
+      currentRole = role;
+      document.getElementById("loginSection").classList.add("hidden");
+      document.getElementById("logoutBtn").classList.remove("hidden");
+      document.getElementById("refreshBtn").classList.remove("hidden");
+
+      const badge = document.getElementById("roleBadge");
+      badge.classList.remove("hidden");
+      badge.textContent = roleLabels[role];
+
+      if (role === "secretary") {
+        document.getElementById("secretarySection").classList.remove("hidden");
+      } else if (role === "manager") {
+        document.getElementById("managementSection").classList.remove("hidden");
+        document.getElementById("boardAdminSection").classList.add("hidden");
+        await loadData();
+      } else if (role === "board") {
+        document.getElementById("managementSection").classList.remove("hidden");
+        document.getElementById("boardAdminSection").classList.remove("hidden");
+        await loadData();
+      }
+    }
+
+    function logout() {
+      currentRole = null;
+      document.getElementById("loginPassword").value = "";
+      document.getElementById("loginSection").classList.remove("hidden");
+      document.getElementById("secretarySection").classList.add("hidden");
+      document.getElementById("managementSection").classList.add("hidden");
+      document.getElementById("logoutBtn").classList.add("hidden");
+      document.getElementById("refreshBtn").classList.add("hidden");
+      document.getElementById("roleBadge").classList.add("hidden");
+    }
+
+    async function submitClient(e) {
+      e.preventDefault();
+      const now = new Date();
+      const payload = {
+        action: "addClient",
+        date: now.toISOString().split("T")[0],
+        time: now.toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" }),
+        name: document.getElementById("cName").value.trim(),
+        phone: document.getElementById("cPhone").value.trim(),
+        unitType: document.getElementById("cUnitType").value,
+        source: document.getElementById("cSource").value,
+        sourceDetails: document.getElementById("cSourceDetails").value.trim(),
+        notes: document.getElementById("cNotes").value.trim()
+      };
+
+      try {
+        await fetch(API_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        document.getElementById("clientForm").reset();
+        toggleSourceDetails();
+        showToast("تم تسجيل العميل بنجاح");
+      } catch (err) {
+        showToast("حدث خطأ أثناء الحفظ");
+      }
+    }
+
+    function setLast7Days() {
+      const today = new Date();
+      const past = new Date();
+      past.setDate(today.getDate() - 7);
+      document.getElementById("filterTo").value = today.toISOString().split("T")[0];
+      document.getElementById("filterFrom").value = past.toISOString().split("T")[0];
+      renderClientsTable();
+    }
+
+    function resetFilters() {
+      document.getElementById("filterFrom").value = "";
+      document.getElementById("filterTo").value = "";
+      document.getElementById("filterUnit").value = "ALL";
+      document.getElementById("filterStatus").value = "ALL";
+      renderClientsTable();
+    }
+
+    function getStatusBadge(status) {
+      if (status === "تم الحجز") return `<span class="status-pill st-booked">تم الحجز</span>`;
+      if (status === "مهتم") return `<span class="status-pill st-interested">مهتم</span>`;
+      return `<span class="status-pill st-visit">زيارة فقط</span>`;
+    }
+
+    function renderClientsTable() {
+      const from = document.getElementById("filterFrom").value;
+      const to = document.getElementById("filterTo").value;
+      const unit = document.getElementById("filterUnit").value;
+      const status = document.getElementById("filterStatus").value;
+
+      document.getElementById("printDateRange").textContent =
+        (from || to) ? `الفترة: من ${from || "البداية"} إلى ${to || "اليوم"}` : "كل الفترات";
+
+      const filtered = clientsData.filter(item => {
+        const itemDate = String(item.date || "").slice(0, 10);
+        if (from && itemDate < from) return false;
+        if (to && itemDate > to) return false;
+        if (unit !== "ALL" && item.unitType !== unit) return false;
+        if (status !== "ALL" && item.status !== status) return false;
+        return true;
+      });
+
+      document.getElementById("statTotal").textContent = filtered.length;
+      document.getElementById("statVisit").textContent = filtered.filter(x => x.status === "زيارة فقط").length;
+      document.getElementById("statInterested").textContent = filtered.filter(x => x.status === "مهتم").length;
+      document.getElementById("statBooked").textContent = filtered.filter(x => x.status === "تم الحجز").length;
+
+      const tbody = document.getElementById("clientsTableBody");
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; padding:24px;">لا توجد بيانات مطابقة</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(c => `
+        <tr>
+          <td>${String(c.date || "").slice(0, 10)}<br><small style="color:var(--text-muted)">${c.time || ""}</small></td>
+          <td><strong>${c.name || ""}</strong></td>
+          <td>${String(c.phone || "").replace(/^'/, "")}</td>
+          <td>${c.unitType || ""}</td>
+          <td>${c.source || ""}${c.sourceDetails && c.sourceDetails !== "-" ? `<br><small style="color:var(--gold-light)">${c.sourceDetails}</small>` : ""}</td>
+          <td>
+            <span class="no-print">
+              <select id="st-${c.id}" style="min-width:125px">
+                <option value="زيارة فقط" ${c.status === "زيارة فقط" ? "selected" : ""}>زيارة فقط</option>
+                <option value="مهتم" ${c.status === "مهتم" ? "selected" : ""}>مهتم</option>
+                <option value="تم الحجز" ${c.status === "تم الحجز" ? "selected" : ""}>تم الحجز</option>
+              </select>
+            </span>
+            <span class="only-print">${getStatusBadge(c.status)}</span>
+          </td>
+          <td>
+            <input type="text" id="nt-${c.id}" value="${(c.notes || "").replace(/"/g, "&quot;")}" style="min-width:160px" />
+          </td>
+          <td class="no-print">
+            <button class="btn-gold" style="padding:6px 12px; font-size:0.82rem" onclick="updateClient('${c.id}')">حفظ</button>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    async function updateClient(id) {
+      const newStatus = document.getElementById(`st-${id}`).value;
+      const newNotes = document.getElementById(`nt-${id}`).value;
+
+      try {
+        await fetch(API_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            action: "updateClient",
+            id,
+            status: newStatus,
+            notes: newNotes
+          })
+        });
+        const target = clientsData.find(x => String(x.id) === String(id));
+        if (target) {
+          target.status = newStatus;
+          target.notes = newNotes;
+        }
+        renderClientsTable();
+        showToast("تم تحديث حالة العميل");
+      } catch (err) {
+        showToast("فشل تحديث حالة العميل");
+      }
+    }
+
+    async function changePassword() {
+      const role = document.getElementById("targetRole").value;
+      const newPassword = document.getElementById("newPasswordInput").value.trim();
+      if (!newPassword) {
+        showToast("اكتب كلمة المرور الجديدة أولاً");
+        return;
+      }
+
+      try {
+        await fetch(API_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            action: "updatePassword",
+            role,
+            newPassword
+          })
+        });
+        usersPasswords[role] = newPassword;
+        document.getElementById("newPasswordInput").value = "";
+        showToast("تم تحديث كلمة المرور بنجاح");
+      } catch (err) {
+        showToast("حدث خطأ أثناء تحديث كلمة المرور");
+      }
+    }
+  </script>
+</body>
+</html>
