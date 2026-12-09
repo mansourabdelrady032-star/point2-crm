@@ -207,6 +207,12 @@
     .st-interested { background: rgba(217, 155, 38, 0.2); color: #fcd34d; }
     .st-booked { background: rgba(34, 160, 107, 0.22); color: #6ee7b7; }
 
+    .only-print { display: none; }
+
+    .print-sheet-banner {
+      display: none;
+    }
+
     .toast {
       position: fixed;
       bottom: 20px;
@@ -224,17 +230,174 @@
     .hidden { display: none !important; }
 
     @media print {
-      body { background: #fff !important; color: #000 !important; }
-      header button, .no-print, .toast { display: none !important; }
-      .card, .stat-card, header, .brand-stack {
-        background: #fff !important;
-        color: #000 !important;
-        border: 1px solid #ccc !important;
-        box-shadow: none !important;
+      @page {
+        size: A4 portrait;
+        margin: 10mm;
       }
-      th { background: #f2f2f2 !important; color: #000 !important; }
-      td, th, p, h1, h2, h3, label, span, div { color: #000 !important; }
-      table { min-width: 100%; }
+
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        box-shadow: none !important;
+        text-shadow: none !important;
+      }
+
+      html,
+      body {
+        background: #ffffff !important;
+        color: #111827 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+        height: auto !important;
+        overflow: visible !important;
+      }
+
+      header,
+      #loginSection,
+      #secretarySection,
+      .grid-4,
+      .no-print,
+      #boardAdminSection,
+      .toast,
+      button,
+      input,
+      select,
+      textarea {
+        display: none !important;
+      }
+
+      .only-print {
+        display: inline-block !important;
+        color: #111827 !important;
+        background: transparent !important;
+      }
+
+      .container {
+        max-width: 100% !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      #managementSection {
+        display: block !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      .print-sheet-banner {
+        display: block !important;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        padding: 10px 14px;
+        margin-bottom: 12px;
+        background: #f8fafc !important;
+        color: #0f172a !important;
+      }
+
+      .print-sheet-banner .banner-title {
+        font-size: 13px;
+        font-weight: 800;
+        color: #0f3d2e !important;
+        margin-bottom: 2px;
+      }
+
+      .print-sheet-banner .banner-meta {
+        font-size: 10.5px;
+        color: #475569 !important;
+      }
+
+      #visitsSheetCard {
+        background: #ffffff !important;
+        color: #111827 !important;
+        border: none !important;
+        border-radius: 0 !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+
+      #visitsSheetCard .card-title {
+        font-size: 13px;
+        color: #0f3d2e !important;
+        border-bottom: 1.5px solid #0f3d2e !important;
+        padding-bottom: 6px;
+        margin-bottom: 10px;
+      }
+
+      #printDateRange {
+        font-size: 10.5px !important;
+        color: #334155 !important;
+      }
+
+      .table-wrap {
+        overflow: visible !important;
+      }
+
+      table {
+        width: 100% !important;
+        min-width: 100% !important;
+        border-collapse: collapse !important;
+        table-layout: auto !important;
+        background: #ffffff !important;
+        font-size: 10.5px !important;
+      }
+
+      thead {
+        display: table-header-group !important;
+      }
+
+      tr {
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+        background: #ffffff !important;
+      }
+
+      th {
+        background: #0f3d2e !important;
+        color: #ffffff !important;
+        font-weight: 700 !important;
+        padding: 7px 8px !important;
+        border: 1px solid #cbd5e1 !important;
+        text-align: right !important;
+        white-space: nowrap !important;
+      }
+
+      td {
+        background: #ffffff !important;
+        color: #111827 !important;
+        padding: 6px 8px !important;
+        border: 1px solid #cbd5e1 !important;
+        text-align: right !important;
+        vertical-align: middle !important;
+        white-space: nowrap !important;
+      }
+
+      td strong {
+        color: #0f172a !important;
+        font-weight: 700 !important;
+      }
+
+      td small,
+      td .only-print {
+        color: #334155 !important;
+        background: transparent !important;
+      }
+
+      td.notes-cell {
+        white-space: normal !important;
+        min-width: 130px !important;
+        background: #ffffff !important;
+        color: #111827 !important;
+      }
+
+      .status-pill {
+        background: #f1f5f9 !important;
+        color: #0f172a !important;
+        border: 1px solid #cbd5e1 !important;
+        padding: 2px 7px !important;
+        font-size: 9.5px !important;
+      }
     }
   </style>
 </head>
@@ -244,7 +407,7 @@
       <div class="brand-group">
         <div class="brand-stack">
           <img
-            src="bonya-logo.jpg"
+            src="bonya-logo.JPG"
             alt="بنية للتطوير العقاري"
             onload="document.getElementById('bonyaHeaderFallback').style.display='none'"
             onerror="this.style.display='none'; document.getElementById('bonyaHeaderFallback').style.display='block'"
@@ -267,7 +430,7 @@
     <div id="loginSection" class="card login-wrapper">
       <div class="login-logo">
         <img
-          src="bonya-logo.jpg"
+          src="bonya-logo.JPG"
           alt="بنية للتطوير العقاري"
           onload="document.getElementById('bonyaLoginFallback').style.display='none'"
           onerror="this.style.display='none'; document.getElementById('bonyaLoginFallback').style.display='block'"
@@ -365,7 +528,7 @@
       <div class="card no-print">
         <div class="card-title">
           <span>فلترة العملاء وتجهيز كشف مجلس الإدارة</span>
-          <button class="btn-gold" onclick="window.print()">طباعة الكشف</button>
+          <button class="btn-gold" onclick="prepareAndPrint()">طباعة الكشف</button>
         </div>
         <div class="grid-4">
           <div class="field">
@@ -401,7 +564,12 @@
         </div>
       </div>
 
-      <div class="card">
+      <div class="print-sheet-banner">
+        <div class="banner-title">POINT 2 — بنية للتطوير العقاري • كشف الزيارات والعملاء</div>
+        <div id="printMetaLine" class="banner-meta"></div>
+      </div>
+
+      <div id="visitsSheetCard" class="card">
         <div class="card-title">
           <span>سجل زيارات ومتابعة العملاء — POINT 2</span>
           <span id="printDateRange" style="font-size:0.85rem; color:var(--text-muted);"></span>
@@ -410,9 +578,10 @@
           <table>
             <thead>
               <tr>
-                <th>التاريخ</th>
+                <th>#</th>
+                <th>التاريخ والوقت</th>
                 <th>الاسم</th>
-                <th>الهاتف</th>
+                <th>رقم الهاتف</th>
                 <th>نوع الوحدة</th>
                 <th>المصدر</th>
                 <th>الحالة</th>
@@ -464,6 +633,14 @@
       manager: "المدير",
       board: "مجلس الإدارة"
     };
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
 
     function showToast(msg) {
       const t = document.getElementById("toast");
@@ -615,9 +792,34 @@
     }
 
     function getStatusBadge(status) {
-      if (status === "تم الحجز") return `<span class="status-pill st-booked">تم الحجز</span>`;
-      if (status === "مهتم") return `<span class="status-pill st-interested">مهتم</span>`;
+      const st = status || "زيارة فقط";
+      if (st === "تم الحجز") return `<span class="status-pill st-booked">تم الحجز</span>`;
+      if (st === "مهتم") return `<span class="status-pill st-interested">مهتم</span>`;
       return `<span class="status-pill st-visit">زيارة فقط</span>`;
+    }
+
+    function updatePrintMeta(count) {
+      const from = document.getElementById("filterFrom").value;
+      const to = document.getElementById("filterTo").value;
+      const periodText = (from || to)
+        ? `من ${from || "البداية"} إلى ${to || "اليوم"}`
+        : "من البداية (جميع السجلات)";
+      const nowStr = new Date().toLocaleString("ar-EG", {
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+      const metaEl = document.getElementById("printMetaLine");
+      if (metaEl) {
+        metaEl.textContent = `الفترة: ${periodText} | إجمالي الزيارات: ${count} | تاريخ الطباعة: ${nowStr}`;
+      }
+    }
+
+    function prepareAndPrint() {
+      renderClientsTable();
+      window.print();
     }
 
     function renderClientsTable() {
@@ -634,46 +836,55 @@
         if (from && itemDate < from) return false;
         if (to && itemDate > to) return false;
         if (unit !== "ALL" && item.unitType !== unit) return false;
-        if (status !== "ALL" && item.status !== status) return false;
+        if (status !== "ALL" && (item.status || "زيارة فقط") !== status) return false;
         return true;
       });
 
       document.getElementById("statTotal").textContent = filtered.length;
-      document.getElementById("statVisit").textContent = filtered.filter(x => x.status === "زيارة فقط").length;
+      document.getElementById("statVisit").textContent = filtered.filter(x => (x.status || "زيارة فقط") === "زيارة فقط").length;
       document.getElementById("statInterested").textContent = filtered.filter(x => x.status === "مهتم").length;
       document.getElementById("statBooked").textContent = filtered.filter(x => x.status === "تم الحجز").length;
+      updatePrintMeta(filtered.length);
 
       const tbody = document.getElementById("clientsTableBody");
       if (!filtered.length) {
-        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; padding:24px;">لا توجد بيانات مطابقة</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; padding:24px;">لا توجد بيانات مطابقة</td></tr>`;
         return;
       }
 
-      tbody.innerHTML = filtered.map(c => `
-        <tr>
-          <td>${String(c.date || "").slice(0, 10)}<br><small style="color:var(--text-muted)">${c.time || ""}</small></td>
-          <td><strong>${c.name || ""}</strong></td>
-          <td>${String(c.phone || "").replace(/^'/, "")}</td>
-          <td>${c.unitType || ""}</td>
-          <td>${c.source || ""}${c.sourceDetails && c.sourceDetails !== "-" ? `<br><small style="color:var(--gold-light)">${c.sourceDetails}</small>` : ""}</td>
-          <td>
-            <span class="no-print">
-              <select id="st-${c.id}" style="min-width:125px">
-                <option value="زيارة فقط" ${c.status === "زيارة فقط" ? "selected" : ""}>زيارة فقط</option>
-                <option value="مهتم" ${c.status === "مهتم" ? "selected" : ""}>مهتم</option>
-                <option value="تم الحجز" ${c.status === "تم الحجز" ? "selected" : ""}>تم الحجز</option>
-              </select>
-            </span>
-            <span class="only-print">${getStatusBadge(c.status)}</span>
-          </td>
-          <td>
-            <input type="text" id="nt-${c.id}" value="${(c.notes || "").replace(/"/g, "&quot;")}" style="min-width:160px" />
-          </td>
-          <td class="no-print">
-            <button class="btn-gold" style="padding:6px 12px; font-size:0.82rem" onclick="updateClient('${c.id}')">حفظ</button>
-          </td>
-        </tr>
-      `).join("");
+      tbody.innerHTML = filtered.map((c, idx) => {
+        const cleanNotes = String(c.notes || "").trim();
+        const sourceText = `${escapeHtml(c.source || "")}${c.sourceDetails && c.sourceDetails !== "-" ? `<br><small style="color:var(--gold-light)">${escapeHtml(c.sourceDetails)}</small>` : ""}`;
+        return `
+          <tr>
+            <td>${idx + 1}</td>
+            <td>${escapeHtml(String(c.date || "").slice(0, 10))}${c.time ? `<br><small style="color:var(--text-muted)">${escapeHtml(c.time)}</small>` : ""}</td>
+            <td><strong>${escapeHtml(c.name || "")}</strong></td>
+            <td>${escapeHtml(String(c.phone || "").replace(/^'/, ""))}</td>
+            <td>${escapeHtml(c.unitType || "")}</td>
+            <td>${sourceText}</td>
+            <td>
+              <span class="no-print">
+                <select id="st-${c.id}" style="min-width:125px">
+                  <option value="زيارة فقط" ${(c.status || "زيارة فقط") === "زيارة فقط" ? "selected" : ""}>زيارة فقط</option>
+                  <option value="مهتم" ${c.status === "مهتم" ? "selected" : ""}>مهتم</option>
+                  <option value="تم الحجز" ${c.status === "تم الحجز" ? "selected" : ""}>تم الحجز</option>
+                </select>
+              </span>
+              <span class="only-print">${getStatusBadge(c.status)}</span>
+            </td>
+            <td class="notes-cell">
+              <span class="no-print">
+                <input type="text" id="nt-${c.id}" value="${escapeHtml(cleanNotes)}" style="min-width:160px" />
+              </span>
+              <span class="only-print">${cleanNotes ? escapeHtml(cleanNotes) : "—"}</span>
+            </td>
+            <td class="no-print">
+              <button class="btn-gold" style="padding:6px 12px; font-size:0.82rem" onclick="updateClient('${c.id}')">حفظ</button>
+            </td>
+          </tr>
+        `;
+      }).join("");
     }
 
     async function updateClient(id) {
